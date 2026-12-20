@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Converse for Deterministic Finite-Memory Binary Hypothesis Testing"
+  description: >-
+    Unconditional finite-size and asymptotic converse for the Hellman-Cover (1970)
+    and Berg-Ordentlich-Shayevitz (2020) deterministic finite-memory binary
+    hypothesis testing problem across the entire open parameter triangle
+    0 < q < p < 1. Without any unichain, irreducibility, or aperiodicity
+    assumption on the deterministic S-state transition rule, this formalization
+    proves that the Cesaro time-averaged Bayes error probability converges for
+    every deterministic machine (including reducible, absorbing, periodic, and
+    multi-recurrent chains) to an exact limit Pe satisfying
+    Pe >= (c_*(p, q) / S^2) * exp(-(E_rand(p, q) - eta(p, q)) * S), with explicit
+    closed-form elementary functions 0 < eta(p, q) < E_rand(p, q) and c_*(p, q) > 0.
+    This establishes a universal strict error-exponent gap between deterministic
+    and randomized finite-memory machines across all 0 < q < p < 1, including the
+    symmetric golden-ratio blind zone q in [(3 - sqrt(5))/2, 1/2) (p = 1 - q) and
+    the one-sided low-SNR blind zones where the Berg-Ordentlich-Shayevitz bound
+    degenerates at or above E_rand(p, q).
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.IT", "math.PR"]
+  msc2020: ["94A15", "62F03", "60J10", "68Q45"]
+
+sources:
+  - title: "Unconditional Finite-Size and Asymptotic Converse for Deterministic Finite-Memory Binary Hypothesis Testing Across All 0 < q < p < 1"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original theorem and proof first presented in this formalization,
+      establishing universal Cesaro convergence and the unconditional strict
+      separation -ln(Pe)/S <= E_rand(p, q) - eta(p, q) + (2 ln S - ln c_*(p, q))/S
+      for every deterministic S-state machine across all 0 < q < p < 1.
+    author_endorsement: "participated"
+  - title: "Learning with Finite Memory"
+    authors:
+      - "Martin E. Hellman"
+      - "Thomas M. Cover"
+    id: "https://doi.org/10.1214/aoms/1177696958"
+    type: "paper"
+    location: "The Annals of Mathematical Statistics, 41(3):765-782, 1970 (Section 2, Eq. 2)"
+    relationship: "background"
+    note: >-
+      Introduces the S-state finite-memory binary hypothesis testing problem
+      under Cesaro time-averaged Bayes error, proves the optimal randomized
+      exponent E_rand(p, q) = (1/2) ln((p(1 - q))/(q(1 - p))), and poses the
+      deterministic zero-randomization finite-memory problem.
+    author_endorsement: "not-contacted"
+  - title: "Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules"
+    authors:
+      - "Tomer Berg"
+      - "Or Ordentlich"
+      - "Ofer Shayevitz"
+    id: "https://arxiv.org/abs/2005.07445"
+    type: "paper"
+    location: "2020 IEEE International Symposium on Information Theory (ISIT), pp. 1259-1264, 2020 (Section II, Theorem 1)"
+    relationship: "background"
+    note: >-
+      Establishes the prior deterministic upper bound d_BOS(p, q), which fails
+      to separate deterministic from randomized finite memory throughout the
+      golden-ratio blind zone q in [(3 - sqrt(5))/2, 1/2) (p = 1 - q) and a
+      neighborhood of p = q in both one-sided regimes.
+    author_endorsement: "not-contacted"
+  - title: "Statistical Inference With Limited Memory: A Survey"
+    authors:
+      - "Tomer Berg"
+      - "Or Ordentlich"
+      - "Ofer Shayevitz"
+    id: "https://doi.org/10.1109/JSAIT.2024.3418971"
+    type: "paper"
+    location: "IEEE Journal on Selected Areas in Information Theory, 5:350-369, 2024 (Section III-B)"
+    relationship: "background"
+    note: >-
+      Surveys deterministic versus randomized finite-memory hypothesis testing
+      and documents the open parameter regimes where known converses do not
+      beat E_rand(p, q).
+    author_endorsement: "not-contacted"
+  - title: "Testing a Simple Symmetric Hypothesis by a Finite-Memory Deterministic Algorithm"
+    authors:
+      - "Bruno O. Shubert"
+      - "Calvin M. Anderson"
+    id: "https://doi.org/10.1109/TIT.1973.1055084"
+    type: "paper"
+    location: "IEEE Transactions on Information Theory, 19(5):644-647, 1973"
+    relationship: "background"
+    note: >-
+      Constructs explicit deterministic finite-memory machines achieving
+      exponential error decay in S at an exponent strictly below E_rand.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of all five advertised theorems in
+    Challenge.lean: (1) strict positivity and strict gap 0 < eta(p, q) < E_rand(p, q)
+    and c_0(p, q), c_*(p, q) > 0 for all 0 < q < p < 1; (2) degeneracy of the
+    Berg-Ordentlich-Shayevitz bound d_BOS(1 - q, q) >= E_rand(1 - q, q) across the
+    symmetric golden-ratio blind zone q in [(3 - sqrt(5))/2, 1/2); (3) uniform floor
+    d_BOS(p, q) >= (1/2) ln 2 across both one-sided regimes 1/2 <= q < p < 1 and
+    0 < q < p <= 1/2; (4) standalone irreducible stationary converse valid even
+    against an optimal randomized state-decision rule optStatError; and
+    (5) unconditional Cesaro convergence and universal finite-size/asymptotic
+    converse for arbitrary deterministic S-state machines (including periodic,
+    absorbing, reducible, and multi-recurrent graphs). Constructive upper-bound
+    achievability schemes (such as Shubert-Anderson 1973) are cited as background
+    and are outside the scope of this converse development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Club (REALITH Cross-Architecture Quarantine & Contact Falsification Engine) + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof discovery and falsification
+        protocol (Voroshilov Club / REALITH), paired with a 110-digit Decimal
+        numerical stress-test suite over 459 general/periodic/multi-recurrent
+        deterministic machines and interactive Lean 4.37.1 + Mathlib v4.37.1
+        formalization verified via lake comparator.
+      cost:
+        wall_time: "2 days"
+        spend_usd: "subscription-based"
+        hardware: "local Windows workstation + cloud model APIs"
+      prompting_notes: >-
+        Quarantined cross-model rounds explicitly tasked rival architectures with
+        constructing counterexamples (periodic cycles, multi-recurrent chains,
+        straddling vs. one-sided log-likelihood drifts, and two-absorber
+        Green-reset collapses) before formalizing the surviving proof in Lean 4.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID
+    0009-0001-8385-9704) using the Voroshilov Club (REALITH) multi-architecture
+    falsification engine, followed by complete formalization and multi-kernel
+    verification in Lean 4.37.1.
+
+fidelity:
+  divergences: >-
+    None from the classical Hellman-Cover (1970) and Berg-Ordentlich-Shayevitz
+    (2020) formulation: DetMachine, initDist, stepDist, stepError, cesaroError,
+    E_rand, and d_BOS directly represent the exact time-invariant deterministic
+    S-state finite-memory binary hypothesis testing model under uniform prior
+    (1/2, 1/2) and Cesaro time-averaged Bayes error, with no unichain,
+    irreducibility, or aperiodicity restrictions added.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Audited every definition and theorem signature in Challenge.lean against
+    Hellman & Cover (1970, Eq. 2) and Berg, Ordentlich & Shayevitz (ISIT 2020,
+    Section II & Theorem 1); validated all intermediate inequalities in 110-digit
+    Decimal arithmetic across 459 deterministic machines across 9 parameter
+    regimes (0 discrepancies); and verified Solution.lean against Challenge.lean
+    with Lean 4.37.1 and lake comparator using only standard axioms.
+
+alignment:
+  namespace: "HellmanCoverConverse"
+  statements:
+    - source: "Original proof, Section II: Strict positivity and gap of explicit constants"
+      lean: "HellmanCoverConverse.eta_pos_and_lt_randomized"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 0 < eta(p, q) < E_rand(p, q), c0_const(p, q) > 0, and c_star(p, q) > 0 for all 0 < q < p < 1."
+    - source: "Original proof & Berg-Ordentlich-Shayevitz (2020, Theorem 1): Symmetric golden-ratio blind zone"
+      lean: "HellmanCoverConverse.bos_golden_ratio_blind_zone"
+      module: "Solution"
+      status: "proved"
+      note: "Proves E_rand(1 - q, q) <= d_BOS(1 - q, q) and E_rand(1 - q, q) - eta(1 - q, q) < E_rand(1 - q, q) for all q in [(3 - sqrt(5))/2, 1/2)."
+    - source: "Original proof & Berg-Ordentlich-Shayevitz (2020, Theorem 1): One-sided blind zone floor"
+      lean: "HellmanCoverConverse.bos_onesided_blind_zone"
+      module: "Solution"
+      status: "proved"
+      note: "Proves (1/2) ln 2 <= d_BOS(p, q) throughout 1/2 <= q < p < 1 and 0 < q < p <= 1/2."
+    - source: "Original proof, Sections III-VIII: Irreducible stationary converse"
+      lean: "HellmanCoverConverse.irreducible_stationary_converse"
+      module: "Solution"
+      status: "proved"
+      note: "Proves (c0_const(p, q) / S) * exp(-(E_rand(p, q) - eta(p, q)) * S) <= optStatError mu_p mu_q for every irreducible deterministic S-state machine."
+    - source: "Original proof, Sections IX-XI: Universal unconditional deterministic converse"
+      lean: "HellmanCoverConverse.universal_deterministic_converse"
+      module: "Solution"
+      status: "proved"
+      note: "Proves exact Cesaro convergence cesaroError -> Pe and the unconditional finite-S and exponent bounds across all 0 < q < p < 1 and all deterministic S-state machines (f, s_0, d)."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry
+  template maintainers.

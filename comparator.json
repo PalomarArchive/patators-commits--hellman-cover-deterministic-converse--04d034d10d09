@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HellmanCoverConverse.eta_pos_and_lt_randomized",
+    "HellmanCoverConverse.bos_golden_ratio_blind_zone",
+    "HellmanCoverConverse.bos_onesided_blind_zone",
+    "HellmanCoverConverse.irreducible_stationary_converse",
+    "HellmanCoverConverse.universal_deterministic_converse"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
